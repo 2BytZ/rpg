@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BattleEntity" format=3 uid="uid://kgnkbl6rudhf"]
+
+[ext_resource type="Script" uid="uid://ce8v8fk35ap6w" path="res://scripts/battle_entity.gd" id="1_sugxl"]
+[ext_resource type="Texture2D" uid="uid://cx0gah75hwt4q" path="res://assets/battle_entity_textures/proto_guy_battle_entity.png" id="2_vsvrt"]
+
+[resource]
+script = ExtResource("1_sugxl")
+hp = 10
+baseAtk = 5
+texture = ExtResource("2_vsvrt")
+metadata/_custom_type_script = "uid://ce8v8fk35ap6w"

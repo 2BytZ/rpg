@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dfk4or84o506b"]
+
+[ext_resource type="Script" uid="uid://cqytqgbb11flu" path="res://scenes/battle/battle_actor.gd" id="1_0vpj4"]
+[ext_resource type="Resource" uid="uid://kgnkbl6rudhf" path="res://battle_entities/proto_guy_battle_entity.tres" id="2_21df0"]
+
+[node name="BattleActor" type="Node2D" unique_id=870862668]
+script = ExtResource("1_0vpj4")
+battle_entity = ExtResource("2_21df0")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1284093302]

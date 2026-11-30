@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c06ir21p0rw8s"]
+
+[ext_resource type="PackedScene" uid="uid://dfk4or84o506b" path="res://scenes/battle/battle_actor.tscn" id="1_6iigb"]
+[ext_resource type="Resource" uid="uid://7m003relglul" path="res://battle_entities/slime_battle_entity.tres" id="2_pu738"]
+[ext_resource type="Script" uid="uid://cf8x578xxryca" path="res://scenes/battle/battle_manager.gd" id="3_pu738"]
+
+[node name="BattleScene" type="Node2D" unique_id=1003827444]
+
+[node name="player" parent="." unique_id=870862668 instance=ExtResource("1_6iigb")]
+position = Vector2(386, 356)
+
+[node name="enemy" parent="." unique_id=392341540 instance=ExtResource("1_6iigb")]
+position = Vector2(811, 348)
+battle_entity = ExtResource("2_pu738")
+team = 1
+
+[node name="BattleManager" type="Node" parent="." unique_id=219720385]
+script = ExtResource("3_pu738")

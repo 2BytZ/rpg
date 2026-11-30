@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://pa2jfklu8dfs"]
+
+[ext_resource type="Texture2D" uid="uid://jnqdt54kmoxg" path="res://assets/enemies/mr_dummy.png" id="1_kre8v"]
+
+[node name="Dummy" type="CharacterBody2D" unique_id=332108054]
+scale = Vector2(3, 3)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=927739584]
+texture = ExtResource("1_kre8v")
