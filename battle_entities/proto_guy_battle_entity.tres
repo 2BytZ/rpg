@@ -7,5 +7,6 @@
 script = ExtResource("1_sugxl")
 hp = 10
 baseAtk = 5
+speed = 10
 texture = ExtResource("2_vsvrt")
 metadata/_custom_type_script = "uid://ce8v8fk35ap6w"

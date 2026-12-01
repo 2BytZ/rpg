@@ -6,11 +6,13 @@
 
 [node name="BattleScene" type="Node2D" unique_id=1003827444]
 
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2027837666]
+
 [node name="player" parent="." unique_id=870862668 instance=ExtResource("1_6iigb")]
-position = Vector2(386, 356)
+position = Vector2(-250, 0)
 
 [node name="enemy" parent="." unique_id=392341540 instance=ExtResource("1_6iigb")]
-position = Vector2(811, 348)
+position = Vector2(250, 0)
 battle_entity = ExtResource("2_pu738")
 team = 1
 

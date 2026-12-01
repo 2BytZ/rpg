@@ -1,41 +1,78 @@
 extends Node
 
-@export var battle_actors: Array[BattleActor]	
+@export var player_actor : BattleActor
+@export var enemy_actor : BattleActor
+var current_actor : BattleActor
 
-var current_team: BattleActor.TEAM
-var current_actor: BattleActor
-var current_turn: int
-var current_move: int
+var game_over : bool = false
 
-# Called when the node enters the scene tree for the first time.
+var battle_actors : Array[BattleActor]
+var move_order: Array
+
+var current_move: int = 0
+var current_turn: int = 1
+
+var is_players_turn: bool
+
+
 func _ready() -> void:
-	for node in get_tree().current_scene.get_children():
-		if node is BattleActor:
-			battle_actors.append(node)
+	create_turn_order()
+	next_move()
 
-	for actor in battle_actors:
-		print(actor.name)
-	
+func next_move():
+	if game_over:
+		return
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
+	if current_actor != null:
+		current_actor.end_turn()
+
+	# Check if there are more characters
+	if current_move > move_order.size() - 1:
+		current_turn += 1
+		current_move = 0
+
+		create_turn_order()
+
+	current_actor = move_order[current_move]
+	is_players_turn = current_actor.is_player
+	current_actor.begin_turn()
+
+	if current_actor.is_player:
+		pass
+		# enable and set player ui
+	else:
+		# disable player ui
+		
+		# cast combat action
+
+		current_move += 1
+		next_move()
+
+
+func player_cast_combat_action(action):
+	if player_actor != current_actor:
+		return
+
+	player_actor.cast_combat_action(action, enemy_actor)
+	# disable player ui
+
+	# play an animation or something and await for it to finish
+
+	next_move()
+
+func enemy_decide_combat_action():
 	pass
 
-
-func init_battle() -> void:
-	current_turn = 1
-	current_team = BattleActor.TEAM.PLAYER_TEAM
-
-
-func move() -> void:
-	var maxMoves: int = 0
-	for actor in battle_actors:
-		if actor.team == current_team:
-			maxMoves += 1
 	
-	current_actor = battle_actors[current_move]
+func create_turn_order() -> void:
 
+	battle_actors.clear() # new battle_actors array
+	
+	# get all battle actors and append them based on speed stat
 
-	for enemy in battle_actors:
-		if enemy.team == BattleActor.TEAM.ENEMY_TEAM:
-			enemy.hp -= current_actor.battle_entity.baseAtk
+	for actor in get_parent().get_children():
+		if actor is BattleActor:
+			battle_actors.append(actor)
+
+	move_order = battle_actors.duplicate()
+	move_order.sort_custom(func(a, b): return a.speed > b.speed)
