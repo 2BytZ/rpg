@@ -20,6 +20,7 @@ func _ready() -> void:
 	next_move()
 
 func next_move():
+	
 	if game_over:
 		return
 
@@ -42,7 +43,8 @@ func next_move():
 		# enable and set player ui
 	else:
 		# disable player ui
-		
+		var action_to_cast = enemy_decide_combat_action()
+		enemy_actor.cast_combat_action(action_to_cast, player_actor)
 		# cast combat action
 
 		current_move += 1
@@ -57,13 +59,13 @@ func player_cast_combat_action(action: CombatAction):
 	# disable player ui
 
 	# play an animation or something and await for it to finish
-	var action_to_cast = enemy_decide_combat_action()
-	enemy_actor.cast_combat_action(action_to_cast, player_actor)
 
+	current_move += 1
 	next_move()
 
 func enemy_decide_combat_action() -> CombatAction:
-	return null
+	var chosen_action = enemy_actor.combat_actions.pick_random()
+	return chosen_action
 
 	
 func create_turn_order() -> void:
@@ -78,3 +80,8 @@ func create_turn_order() -> void:
 
 	move_order = battle_actors.duplicate()
 	move_order.sort_custom(func(a, b): return a.speed > b.speed)
+
+
+func _unhandled_input(event):
+	if event.is_action_pressed("ui_accept"):
+		player_cast_combat_action(player_actor.combat_actions[0])
