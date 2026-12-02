@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CombatAction" format=3 uid="uid://bc7hgy784nrce"]
+
+[ext_resource type="Script" uid="uid://bt7o5iuv8fqpg" path="res://scripts/combat_action.gd" id="1_ff5uh"]
+
+[resource]
+script = ExtResource("1_ff5uh")
+display_name = "Basic Heal"
+description = "Heals user by 5 HP"
+heal_amount = 5
+metadata/_custom_type_script = "uid://bt7o5iuv8fqpg"

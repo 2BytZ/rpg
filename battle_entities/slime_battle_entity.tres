@@ -1,12 +1,17 @@
 [gd_resource type="Resource" script_class="BattleEntity" format=3 uid="uid://7m003relglul"]
 
+[ext_resource type="Script" uid="uid://bt7o5iuv8fqpg" path="res://scripts/combat_action.gd" id="1_b7bje"]
 [ext_resource type="Script" uid="uid://ce8v8fk35ap6w" path="res://scripts/battle_entity.gd" id="1_q1y6j"]
 [ext_resource type="Texture2D" uid="uid://mlpkywcrn5ut" path="res://assets/battle_entity_textures/slime_battle_entity.png" id="2_46as1"]
+[ext_resource type="Resource" uid="uid://djqspvuowfdyt" path="res://combat_actions/basic_attack.tres" id="2_y22iq"]
+[ext_resource type="Resource" uid="uid://bc7hgy784nrce" path="res://combat_actions/basic_heal.tres" id="3_ui3kx"]
 
 [resource]
 script = ExtResource("1_q1y6j")
+display_name = "Slime"
 hp = 10
 baseAtk = 2
 speed = 5
 texture = ExtResource("2_46as1")
+combat_actions = Array[ExtResource("1_b7bje")]([ExtResource("2_y22iq"), ExtResource("3_ui3kx")])
 metadata/_custom_type_script = "uid://ce8v8fk35ap6w"

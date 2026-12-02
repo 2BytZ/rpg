@@ -14,6 +14,7 @@ var is_player: bool
 var hp: int
 var baseAtk: int
 var speed: int
+var combat_actions: Array[CombatAction]
 
 func _ready() -> void:
     is_player = team == TEAM.PLAYER_TEAM
@@ -42,5 +43,5 @@ func take_damage(amount: int):
 func heal(amount: int):
     pass
 
-func cast_combat_action(action, opponent: BattleActor):
+func cast_combat_action(action: CombatAction, opponent: BattleActor):
     pass

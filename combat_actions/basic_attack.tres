@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CombatAction" format=3 uid="uid://djqspvuowfdyt"]
+
+[ext_resource type="Script" uid="uid://bt7o5iuv8fqpg" path="res://scripts/combat_action.gd" id="1_4awt4"]
+
+[resource]
+script = ExtResource("1_4awt4")
+display_name = "Basic Attack"
+description = "Deal 10 DMG"
+melee_damage = 10
+metadata/_custom_type_script = "uid://bt7o5iuv8fqpg"

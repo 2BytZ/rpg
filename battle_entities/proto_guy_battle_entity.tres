@@ -1,12 +1,18 @@
 [gd_resource type="Resource" script_class="BattleEntity" format=3 uid="uid://kgnkbl6rudhf"]
 
+[ext_resource type="Script" uid="uid://bt7o5iuv8fqpg" path="res://scripts/combat_action.gd" id="1_narwy"]
 [ext_resource type="Script" uid="uid://ce8v8fk35ap6w" path="res://scripts/battle_entity.gd" id="1_sugxl"]
+[ext_resource type="Resource" uid="uid://djqspvuowfdyt" path="res://combat_actions/basic_attack.tres" id="2_hkfj7"]
 [ext_resource type="Texture2D" uid="uid://cx0gah75hwt4q" path="res://assets/battle_entity_textures/proto_guy_battle_entity.png" id="2_vsvrt"]
+[ext_resource type="Resource" uid="uid://bc7hgy784nrce" path="res://combat_actions/basic_heal.tres" id="3_878of"]
+[ext_resource type="Resource" uid="uid://dn63bnqyr7pud" path="res://combat_actions/big_punch.tres" id="4_hjw8l"]
 
 [resource]
 script = ExtResource("1_sugxl")
+display_name = "Proto guy"
 hp = 10
 baseAtk = 5
 speed = 10
 texture = ExtResource("2_vsvrt")
+combat_actions = Array[ExtResource("1_narwy")]([ExtResource("2_hkfj7"), ExtResource("3_878of"), ExtResource("4_hjw8l")])
 metadata/_custom_type_script = "uid://ce8v8fk35ap6w"

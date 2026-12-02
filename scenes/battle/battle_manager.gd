@@ -49,7 +49,7 @@ func next_move():
 		next_move()
 
 
-func player_cast_combat_action(action):
+func player_cast_combat_action(action: CombatAction):
 	if player_actor != current_actor:
 		return
 
@@ -57,11 +57,13 @@ func player_cast_combat_action(action):
 	# disable player ui
 
 	# play an animation or something and await for it to finish
+	var action_to_cast = enemy_decide_combat_action()
+	enemy_actor.cast_combat_action(action_to_cast, player_actor)
 
 	next_move()
 
-func enemy_decide_combat_action():
-	pass
+func enemy_decide_combat_action() -> CombatAction:
+	return null
 
 	
 func create_turn_order() -> void:
