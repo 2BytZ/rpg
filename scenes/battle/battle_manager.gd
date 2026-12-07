@@ -2,6 +2,9 @@ extends Node
 
 @export var player_actor : BattleActor
 @export var enemy_actor : BattleActor
+
+@onready var player_ui : Control = %PlayerUI
+
 var current_actor : BattleActor
 
 var game_over : bool = false
@@ -14,8 +17,11 @@ var current_turn: int = 1
 
 var is_players_turn: bool
 
-
 func _ready() -> void:
+	await get_parent().ready
+
+	player_ui.action_chosen.connect(player_cast_combat_action)
+
 	create_turn_order()
 	next_move()
 
@@ -39,10 +45,12 @@ func next_move():
 	current_actor.begin_turn()
 
 	if current_actor.is_player:
-		pass
 		# enable and set player ui
+		player_ui.show_player_ui(current_actor)
 	else:
 		# disable player ui
+		player_ui.visible = false
+
 		var action_to_cast = enemy_decide_combat_action()
 		enemy_actor.cast_combat_action(action_to_cast, player_actor)
 		# cast combat action

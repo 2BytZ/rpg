@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dfk4or84o506b" path="res://scenes/battle/battle_actor.tscn" id="1_6iigb"]
 [ext_resource type="Resource" uid="uid://7m003relglul" path="res://battle_entities/slime_battle_entity.tres" id="2_pu738"]
 [ext_resource type="Script" uid="uid://cf8x578xxryca" path="res://scenes/battle/battle_manager.gd" id="3_pu738"]
+[ext_resource type="Script" uid="uid://du0cdijlwecjo" path="res://scripts/player_ui.gd" id="4_ugm31"]
 
 [node name="BattleScene" type="Node2D" unique_id=1003827444]
 
@@ -20,3 +21,22 @@ team = 1
 script = ExtResource("3_pu738")
 player_actor = NodePath("../player")
 enemy_actor = NodePath("../enemy")
+
+[node name="PlayerUI" type="Control" parent="." unique_id=1833758863]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_ugm31")
+
+[node name="ActionsContainer" type="GridContainer" parent="PlayerUI" unique_id=2112554232]
+layout_mode = 0
+offset_left = -394.055
+offset_top = 67.04
+offset_right = 393.805
+offset_bottom = 323.52
+columns = 2
