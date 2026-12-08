@@ -1,4 +1,7 @@
+class_name BattleManager
 extends Node
+
+signal battle_ended(outcome: OUTCOME)
 
 @export var player_actor : BattleActor
 @export var enemy_actor : BattleActor
@@ -7,9 +10,12 @@ extends Node
 
 var current_actor : BattleActor
 
-var game_over : bool = false
+enum OUTCOME { LOST, WON, FLED }
 
 var battle_actors : Array[BattleActor]
+var enemy_team : Array[BattleActor]
+var player_team:  Array[BattleActor]
+
 var move_order: Array
 
 var current_move: int = 0
@@ -24,11 +30,14 @@ func _ready() -> void:
 
 	create_turn_order()
 	next_move()
+	
 
 func next_move():
-	
-	if game_over:
-		return
+	if player_team.all(func(a): return a.is_dead):
+		end_battle(OUTCOME.LOST)
+
+	if enemy_team.all(func(a): return a.is_dead):
+		end_battle(OUTCOME.WON)
 
 	if current_actor != null:
 		current_actor.end_turn()
@@ -86,9 +95,30 @@ func create_turn_order() -> void:
 		if actor is BattleActor:
 			battle_actors.append(actor)
 
+	player_team = battle_actors.filter(func(p): return p.team == BattleActor.TEAM.PLAYER_TEAM)
+	enemy_team = battle_actors.filter(func(e): return e.team == BattleActor.TEAM.ENEMY_TEAM)
+
+	# debug message
+	print("party members: ", player_team)
+	print("enemies: ", enemy_team)
+
 	move_order = battle_actors.duplicate()
 	move_order.sort_custom(func(a, b): return a.speed > b.speed)
 
+func end_battle(outcome: OUTCOME):
+	# stop turn loop
+	# win / lose stuff
+
+	if outcome == OUTCOME.FLED:
+		print("Got away safely!")
+	elif outcome == OUTCOME.WON:
+		print("VICTORY")
+	else:
+		print("GAME OVER")
+
+	battle_ended.emit(outcome)
+
+	pass
 
 func _unhandled_input(event):
 	if event.is_action_pressed("ui_accept"):
