@@ -7,6 +7,7 @@ signal battle_ended(outcome: OUTCOME)
 @export var enemy_actor : BattleActor
 
 @onready var player_ui : Control = %PlayerUI
+@onready var battle_end_screen : Control = %BattleEndScreen
 
 var current_actor : BattleActor
 
@@ -26,6 +27,8 @@ var is_players_turn: bool
 func _ready() -> void:
 	await get_parent().ready
 
+	battle_end_screen.visible = false
+
 	player_ui.action_chosen.connect(player_cast_combat_action)
 
 	create_turn_order()
@@ -35,9 +38,11 @@ func _ready() -> void:
 func next_move():
 	if player_team.all(func(a): return a.is_dead):
 		end_battle(OUTCOME.LOST)
+		return
 
 	if enemy_team.all(func(a): return a.is_dead):
 		end_battle(OUTCOME.WON)
+		return
 
 	if current_actor != null:
 		current_actor.end_turn()
@@ -106,19 +111,23 @@ func create_turn_order() -> void:
 	move_order.sort_custom(func(a, b): return a.speed > b.speed)
 
 func end_battle(outcome: OUTCOME):
-	# stop turn loop
+
 	# win / lose stuff
 
 	if outcome == OUTCOME.FLED:
 		print("Got away safely!")
 	elif outcome == OUTCOME.WON:
-		print("VICTORY")
+		battle_end_screen.visible = true
+		var end_battle_text : Label = battle_end_screen.get_node("EndBattleText")
+		end_battle_text.text = "VICTORY"
 	else:
-		print("GAME OVER")
+		battle_end_screen.visible = true
+		var end_battle_text : Label = battle_end_screen.get_node("EndBattleText")
+		end_battle_text.text = "GAME OVER"
+
+	await get_tree().create_timer(5).timeout
 
 	battle_ended.emit(outcome)
-
-	pass
 
 func _unhandled_input(event):
 	if event.is_action_pressed("ui_accept"):

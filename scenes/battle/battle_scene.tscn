@@ -22,7 +22,9 @@ script = ExtResource("3_pu738")
 player_actor = NodePath("../player")
 enemy_actor = NodePath("../enemy")
 
-[node name="PlayerUI" type="Control" parent="." unique_id=1833758863]
+[node name="UI" type="CanvasLayer" parent="." unique_id=68568157]
+
+[node name="PlayerUI" type="Control" parent="UI" unique_id=1833758863]
 unique_name_in_owner = true
 visible = false
 layout_mode = 3
@@ -33,10 +35,48 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("4_ugm31")
 
-[node name="ActionsContainer" type="GridContainer" parent="PlayerUI" unique_id=2112554232]
-layout_mode = 0
-offset_left = -394.055
-offset_top = 67.04
-offset_right = 393.805
-offset_bottom = 323.52
+[node name="ActionsContainer" type="GridContainer" parent="UI/PlayerUI" unique_id=2112554232]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -393.92993
+offset_top = -256.48004
+offset_right = 393.92993
+grow_horizontal = 2
+grow_vertical = 0
 columns = 2
+
+[node name="BattleEndScreen" type="Control" parent="UI" unique_id=328357114]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI/BattleEndScreen" unique_id=296458028]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.80784315)
+
+[node name="EndBattleText" type="Label" parent="UI/BattleEndScreen" unique_id=1298858704]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -70.0
+offset_top = -127.0
+offset_right = 70.0
+offset_bottom = -104.0
+grow_horizontal = 2
+grow_vertical = 2
