@@ -4,6 +4,7 @@
 [ext_resource type="Resource" uid="uid://7m003relglul" path="res://battle_entities/slime_battle_entity.tres" id="2_pu738"]
 [ext_resource type="Script" uid="uid://cf8x578xxryca" path="res://scenes/battle/battle_manager.gd" id="3_pu738"]
 [ext_resource type="Script" uid="uid://du0cdijlwecjo" path="res://scripts/player_ui.gd" id="4_ugm31"]
+[ext_resource type="PackedScene" uid="uid://dkur281br5ytw" path="res://scenes/battle/target_selector.tscn" id="5_o3k7m"]
 
 [node name="BattleScene" type="Node2D" unique_id=1003827444]
 
@@ -14,6 +15,11 @@ position = Vector2(-250, 0)
 
 [node name="enemy" parent="." unique_id=392341540 instance=ExtResource("1_6iigb")]
 position = Vector2(250, 0)
+battle_entity = ExtResource("2_pu738")
+team = 1
+
+[node name="enemy2" parent="." unique_id=1885042146 instance=ExtResource("1_6iigb")]
+position = Vector2(340, -81)
 battle_entity = ExtResource("2_pu738")
 team = 1
 
@@ -80,3 +86,5 @@ offset_right = 70.0
 offset_bottom = -104.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="TargetSelector" parent="." unique_id=1222026824 instance=ExtResource("5_o3k7m")]

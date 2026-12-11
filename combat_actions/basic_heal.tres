@@ -7,4 +7,5 @@ script = ExtResource("1_ff5uh")
 display_name = "Basic Heal"
 description = "Heals user by 5 HP"
 heal_amount = 5
+valid_targets = [0, 1]
 metadata/_custom_type_script = "uid://bt7o5iuv8fqpg"

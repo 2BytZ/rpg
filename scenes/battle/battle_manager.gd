@@ -10,6 +10,7 @@ signal battle_ended(outcome: OUTCOME)
 @onready var battle_end_screen : Control = %BattleEndScreen
 
 var current_actor : BattleActor
+var chosen_action : CombatAction
 
 enum OUTCOME { LOST, WON, FLED }
 
@@ -29,7 +30,7 @@ func _ready() -> void:
 
 	battle_end_screen.visible = false
 
-	player_ui.action_chosen.connect(player_cast_combat_action)
+	player_ui.action_chosen.connect(_on_chosen_combat_action)
 
 	create_turn_order()
 	next_move()
@@ -61,6 +62,8 @@ func next_move():
 	if current_actor.is_player:
 		# enable and set player ui
 		player_ui.show_player_ui(current_actor)
+		# Choose an attack and save it
+		# Select an enemy
 	else:
 		# disable player ui
 		player_ui.visible = false
@@ -73,11 +76,11 @@ func next_move():
 		next_move()
 
 
-func player_cast_combat_action(action: CombatAction):
+func player_cast_combat_action(action: CombatAction, opponent: BattleActor):
 	if player_actor != current_actor:
 		return
 
-	player_actor.cast_combat_action(action, enemy_actor)
+	player_actor.cast_combat_action(action, opponent)
 	# disable player ui
 
 	# play an animation or something and await for it to finish
@@ -86,7 +89,7 @@ func player_cast_combat_action(action: CombatAction):
 	next_move()
 
 func enemy_decide_combat_action() -> CombatAction:
-	var chosen_action = enemy_actor.combat_actions.pick_random()
+	chosen_action = enemy_actor.combat_actions.pick_random()
 	return chosen_action
 
 	
@@ -100,8 +103,8 @@ func create_turn_order() -> void:
 		if actor is BattleActor:
 			battle_actors.append(actor)
 
-	player_team = battle_actors.filter(func(p): return p.team == BattleActor.TEAM.PLAYER_TEAM)
-	enemy_team = battle_actors.filter(func(e): return e.team == BattleActor.TEAM.ENEMY_TEAM)
+	player_team = battle_actors.filter(func(p): return p.team == BattleActor.TEAM.PLAYER_TEAM) # Exclude dead entities (add later)
+	enemy_team = battle_actors.filter(func(e): return e.team == BattleActor.TEAM.ENEMY_TEAM) # Exclude dead entities (add later)
 
 	# debug message
 	print("party members: ", player_team)
@@ -129,6 +132,22 @@ func end_battle(outcome: OUTCOME):
 
 	battle_ended.emit(outcome)
 
-func _unhandled_input(event):
-	if event.is_action_pressed("ui_accept"):
-		player_cast_combat_action(player_actor.combat_actions[0])
+func _on_chosen_combat_action(action: CombatAction):
+	chosen_action = action
+	print("Action chosen: ", chosen_action.display_name) # DEBUG
+	get_valid_targets(chosen_action)
+
+func get_valid_targets(action: CombatAction):
+	var targets : Array [BattleActor]
+
+	var actor_team = player_team if current_actor.is_player else enemy_team
+	var opposing_team = enemy_team if current_actor.is_player else player_team
+
+	if action.TARGETS.has("SELF"):
+		targets.append(current_actor)
+	if action.TARGETS.has("ALLY"):
+		targets.append_array(actor_team.filter(func(a): return a.is_dead == false))
+	if action.TARGETS.has("DEAD"):
+		targets.append_array(actor_team.filter(func(a): return a.is_dead))
+	if action.TARGETS.has("OPPONENT"):
+		targets.append_array(opposing_team.filter(func(a): return a.is_dead == false))

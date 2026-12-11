@@ -8,4 +8,5 @@ display_name = "Big Punch"
 description = "Do a big punch, dealing 15 DMG to an enemy"
 melee_damage = 15
 base_weight = 150
+valid_targets = Array[int]([3])
 metadata/_custom_type_script = "uid://bt7o5iuv8fqpg"
