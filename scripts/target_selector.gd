@@ -20,7 +20,7 @@ func _unhandled_input(event):
             i = wrapi(i - 1, 0, target_list.size())
             print("Hovered target: ", target_list[i])
         if event.is_action_pressed("right"):
-            i += wrapi(i + 1, 0, target_list.size())
+            i = wrapi(i + 1, 0, target_list.size())
             print("Hovered target: ", target_list[i])
         if event.is_action_pressed("confirm"):
             is_selecting = false
