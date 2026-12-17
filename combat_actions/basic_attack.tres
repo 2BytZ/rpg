@@ -6,6 +6,6 @@
 script = ExtResource("1_4awt4")
 display_name = "Basic Attack"
 description = "Deal 10 DMG"
-melee_damage = 10
+melee_damage = 2
 valid_targets = Array[int]([3])
 metadata/_custom_type_script = "uid://bt7o5iuv8fqpg"

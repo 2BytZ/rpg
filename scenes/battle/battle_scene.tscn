@@ -88,3 +88,4 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="TargetSelector" parent="." unique_id=1222026824 instance=ExtResource("5_o3k7m")]
+unique_name_in_owner = true

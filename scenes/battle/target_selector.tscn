@@ -1,6 +1,13 @@
 [gd_scene format=3 uid="uid://dkur281br5ytw"]
 
 [ext_resource type="Script" uid="uid://b06rsnwp2rnh6" path="res://scripts/target_selector.gd" id="1_4o26p"]
+[ext_resource type="Texture2D" uid="uid://bgjumc46ejre2" path="res://assets/UI/selector.png" id="2_myl0s"]
 
 [node name="TargetSelector" type="Node" unique_id=1222026824]
 script = ExtResource("1_4o26p")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=300802814]
+visible = false
+position = Vector2(-2.5, 0)
+rotation = 1.5707964
+texture = ExtResource("2_myl0s")

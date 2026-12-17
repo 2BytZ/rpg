@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://jnqdt54kmoxg"
-path="res://.godot/imported/mr_dummy.png-a024076a445195487c330629ea2c2f1d.ctex"
+uid="uid://bgjumc46ejre2"
+path="res://.godot/imported/selector.png-ed70181361b9874c7d9029f58f4b2a8c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/enemies/mr_dummy.png"
-dest_files=["res://.godot/imported/mr_dummy.png-a024076a445195487c330629ea2c2f1d.ctex"]
+source_file="res://assets/UI/selector.png"
+dest_files=["res://.godot/imported/selector.png-ed70181361b9874c7d9029f58f4b2a8c.ctex"]
 
 [params]
 

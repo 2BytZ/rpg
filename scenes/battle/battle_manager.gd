@@ -8,6 +8,7 @@ signal battle_ended(outcome: OUTCOME)
 
 @onready var player_ui : Control = %PlayerUI
 @onready var battle_end_screen : Control = %BattleEndScreen
+@onready var target_selector : Node = %TargetSelector
 
 var current_actor : BattleActor
 var chosen_action : CombatAction
@@ -17,6 +18,8 @@ enum OUTCOME { LOST, WON, FLED }
 var battle_actors : Array[BattleActor]
 var enemy_team : Array[BattleActor]
 var player_team:  Array[BattleActor]
+
+var valid_targets: Array [BattleActor]
 
 var move_order: Array
 
@@ -31,6 +34,7 @@ func _ready() -> void:
 	battle_end_screen.visible = false
 
 	player_ui.action_chosen.connect(_on_chosen_combat_action)
+	target_selector.target_chosen.connect(_on_target_chosen)
 
 	create_turn_order()
 	next_move()
@@ -135,19 +139,26 @@ func end_battle(outcome: OUTCOME):
 func _on_chosen_combat_action(action: CombatAction):
 	chosen_action = action
 	print("Action chosen: ", chosen_action.display_name) # DEBUG
-	get_valid_targets(chosen_action)
+	valid_targets = get_valid_targets(chosen_action)
 
-func get_valid_targets(action: CombatAction):
+	target_selector.start(valid_targets)
+
+func _on_target_chosen(target: BattleActor):
+	player_cast_combat_action(chosen_action, target)
+
+func get_valid_targets(action: CombatAction) -> Array [BattleActor]:
 	var targets : Array [BattleActor]
 
 	var actor_team = player_team if current_actor.is_player else enemy_team
 	var opposing_team = enemy_team if current_actor.is_player else player_team
-
-	if action.TARGETS.has("SELF"):
+	
+	if action.valid_targets.has(CombatAction.TARGETS.SELF):
 		targets.append(current_actor)
-	if action.TARGETS.has("ALLY"):
+	if action.valid_targets.has(CombatAction.TARGETS.ALLY):
 		targets.append_array(actor_team.filter(func(a): return a.is_dead == false))
-	if action.TARGETS.has("DEAD"):
+	if action.valid_targets.has(CombatAction.TARGETS.DEAD):
 		targets.append_array(actor_team.filter(func(a): return a.is_dead))
-	if action.TARGETS.has("OPPONENT"):
+	if action.valid_targets.has(CombatAction.TARGETS.OPPONENT):
 		targets.append_array(opposing_team.filter(func(a): return a.is_dead == false))
+	
+	return targets

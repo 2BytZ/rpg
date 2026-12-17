@@ -2,8 +2,10 @@ class_name BattleActor
 extends Node2D
 
 @onready var entity_sprite: Sprite2D = $Sprite2D
+@onready var pointer_anchor: Marker2D = $PointerAnchor
 
 @export var battle_entity: BattleEntity
+
 
 enum TEAM { PLAYER_TEAM, ENEMY_TEAM }
 

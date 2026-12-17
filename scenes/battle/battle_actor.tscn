@@ -8,3 +8,7 @@ script = ExtResource("1_0vpj4")
 battle_entity = ExtResource("2_21df0")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1284093302]
+
+[node name="PointerAnchor" type="Marker2D" parent="." unique_id=204621849]
+position = Vector2(0, -60)
+gizmo_extents = 5.0
