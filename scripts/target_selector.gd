@@ -16,7 +16,6 @@ func start(targets: Array[BattleActor]):
 	target_list = targets
 	i = 0
 	is_selecting = true
-	print("Hovered target: ", targets[i])
 	pointer.visible = true
 	update_pointer_position(targets[i])
 
@@ -31,12 +30,10 @@ func _unhandled_input(event):
 	if is_selecting == true:
 		if event.is_action_pressed("left"):
 			i = wrapi(i - 1, 0, target_list.size())
-			print("Hovered target: ", target_list[i])
 			update_pointer_position(target_list[i])
 
 		if event.is_action_pressed("right"):
 			i = wrapi(i + 1, 0, target_list.size())
-			print("Hovered target: ", target_list[i])
 			update_pointer_position(target_list[i])
 
 		if event.is_action_pressed("confirm"):

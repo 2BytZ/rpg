@@ -41,6 +41,9 @@ func _ready() -> void:
 	
 
 func next_move():
+	print("Current turn: ", current_turn)
+	print("Current move: ", current_move) # DEBUG
+
 	if player_team.all(func(a): return a.is_dead):
 		end_battle(OUTCOME.LOST)
 		return
@@ -52,6 +55,7 @@ func next_move():
 	if current_actor != null:
 		current_actor.end_turn()
 
+
 	# Check if there are more characters
 	if current_move > move_order.size() - 1:
 		current_turn += 1
@@ -60,20 +64,22 @@ func next_move():
 		create_turn_order()
 
 	current_actor = move_order[current_move]
+	if current_actor.is_dead:
+		current_move += 1
+		next_move()
+		return
 	is_players_turn = current_actor.is_player
 	current_actor.begin_turn()
 
 	if current_actor.is_player:
 		# enable and set player ui
 		player_ui.show_player_ui(current_actor)
-		# Choose an attack and save it
-		# Select an enemy
 	else:
 		# disable player ui
 		player_ui.visible = false
 
 		var action_to_cast = enemy_decide_combat_action()
-		enemy_actor.cast_combat_action(action_to_cast, player_actor)
+		current_actor.cast_combat_action(action_to_cast, get_valid_targets(action_to_cast).pick_random())
 		# cast combat action
 
 		current_move += 1
@@ -93,7 +99,7 @@ func player_cast_combat_action(action: CombatAction, opponent: BattleActor):
 	next_move()
 
 func enemy_decide_combat_action() -> CombatAction:
-	chosen_action = enemy_actor.combat_actions.pick_random()
+	chosen_action = current_actor.combat_actions.pick_random()
 	return chosen_action
 
 	
@@ -110,9 +116,9 @@ func create_turn_order() -> void:
 	player_team = battle_actors.filter(func(p): return p.team == BattleActor.TEAM.PLAYER_TEAM) # Exclude dead entities (add later)
 	enemy_team = battle_actors.filter(func(e): return e.team == BattleActor.TEAM.ENEMY_TEAM) # Exclude dead entities (add later)
 
-	# debug message
-	print("party members: ", player_team)
-	print("enemies: ", enemy_team)
+	
+	print("party members: ", player_team) # DEBUG
+	print("enemies: ", enemy_team) # DEBUG
 
 	move_order = battle_actors.duplicate()
 	move_order.sort_custom(func(a, b): return a.speed > b.speed)

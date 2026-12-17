@@ -54,15 +54,15 @@ func take_damage(amount: int):
 
 func heal(amount: int):
 
-	print("maxHP: ", maxHP) # DEBUG
-
 	if hp == maxHP:
 		print(entity_name, " is already full HP!")
+	elif hp + amount > maxHP:
+		hp = maxHP
 	else:
 		# Heal user by amount
 		hp += amount
 		print(entity_name, " healed ", amount, " HP!")
-		print("current HP Value: ", hp) #Debug message
+		print("current HP Value: ", hp) # DEBUG
 
 func cast_combat_action(action: CombatAction, opponent: BattleActor):
 	if action.heal_amount > 0:

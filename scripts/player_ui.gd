@@ -12,13 +12,11 @@ func show_player_ui(actor) -> void:
 
 	for action in actor.combat_actions:
 		var action_button : ActionButton = ACTION_BUTTON.instantiate()
-		print("buttons instantiated")
 		action_button.action_selected.connect(_on_action_selected)
 
 		action_button.combat_action = action
 		actions_container.add_child(action_button)
 	visible = true
-	print("UI Enabled")
 
 func _on_action_selected(action):
 	action_chosen.emit(action)
